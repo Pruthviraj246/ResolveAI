@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "resolveai": {
+      "command": "/absolute/path/to/ResolveAI/.runtime/bin/python",
+      "args": ["-m", "resolve.mcp_server"],
+      "cwd": "/absolute/path/to/ResolveAI",
+      "env": {"RESOLVE_DB":"/absolute/path/to/ResolveAI/data/cases.sqlite"}
+    }
+  }
+}

@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!resolve/
+!runbooks/
+!reports/
+!.streamlit/
+!dashboard.py
+**/__pycache__/
+reports/llm.*
+.streamlit/secrets.toml
