@@ -19,6 +19,11 @@ services:
     environment:
       RESOLVE_API: http://api:8710
     ports: ["127.0.0.1:8501:8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2)"]
+      interval: 3s
+      timeout: 4s
+      retries: 15
     depends_on:
       api:
         condition: service_healthy

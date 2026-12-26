@@ -17,7 +17,9 @@ jobs:
       - run: python -m resolve.evaluate
       - run: |
           docker compose up -d --build --wait
-          curl --retry 12 --retry-connrefused http://127.0.0.1:8501/_stcore/health
+          curl --fail --retry 5 --retry-all-errors http://127.0.0.1:8501/_stcore/health
           python scripts/check_dashboard.py
+      - if: failure()
+        run: docker compose logs --tail 40
       - if: always()
         run: docker compose down
